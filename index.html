@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackjack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="table">
+    <section class="hud">
+      <div>
+        <p class="eyebrow">Blackjack Table</p>
+        <h1>21</h1>
+      </div>
+      <div class="account-panel">
+        <p class="label">Player</p>
+        <strong id="account-name">Guest</strong>
+        <span class="account-role hidden" id="account-role">Admin</span>
+        <button id="logout-button" type="button">Log Out</button>
+      </div>
+      <div class="bankroll">
+        <span>Bankroll</span>
+        <strong id="bankroll">$500</strong>
+        <button id="topup-button" type="button">Add Chips</button>
+      </div>
+    </section>
+
+    <section class="status-panel">
+      <div class="status-copy">
+        <p class="label">Round status</p>
+        <h2 id="message">Log in to play.</h2>
+      </div>
+      <div class="total-panel">
+        <p class="label">Your total</p>
+        <strong id="player-total-display">0</strong>
+      </div>
+      <div class="bet-card">
+        <div class="bet-controls">
+          <label for="bet">Bet</label>
+          <input id="bet" type="number" min="10" max="500" step="10" value="50">
+        </div>
+        <div class="bet-presets">
+          <button class="bet-preset" data-bet="10" type="button">10</button>
+          <button class="bet-preset" data-bet="25" type="button">25</button>
+          <button class="bet-preset" data-bet="50" type="button">50</button>
+          <button class="bet-preset" data-bet="100" type="button">100</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="session-panel">
+      <article class="session-stat" id="session-net-card">
+        <p class="label">Session Net</p>
+        <strong id="session-net">$0</strong>
+      </article>
+      <article class="session-stat">
+        <p class="label">Hands Played</p>
+        <strong id="hands-played">0</strong>
+      </article>
+      <article class="session-stat session-note">
+        <p class="label">Recovery Odds</p>
+        <strong id="recovery-note">Past losses do not improve the next hand.</strong>
+      </article>
+    </section>
+
+    <section class="game-area">
+      <article class="seat">
+        <div class="seat-header">
+          <div>
+            <p class="label">Dealer</p>
+            <h3>House</h3>
+          </div>
+          <span class="score" id="dealer-score">0</span>
+        </div>
+        <div class="hand" id="dealer-hand"></div>
+      </article>
+
+      <article class="seat player-seat">
+        <div class="seat-header">
+          <div>
+            <p class="label">Player</p>
+            <h3>You</h3>
+          </div>
+          <span class="score" id="player-score">0</span>
+        </div>
+        <div class="hand" id="player-hand"></div>
+      </article>
+    </section>
+
+    <section class="controls">
+      <button id="deal-button">Deal</button>
+      <button id="hit-button" disabled>Hit</button>
+      <button id="stand-button" disabled>Stand</button>
+    </section>
+
+    <section class="rules">
+      <p>Dealer hits until 17. Blackjack pays 3:2. A push returns your bet.</p>
+      <button id="info-open-button" type="button">About Demo</button>
+      <button id="sound-button" type="button">Sound: On</button>
+    </section>
+  </main>
+
+  <section class="overlay hidden" id="result-overlay" aria-live="polite">
+    <div class="overlay-burst overlay-burst-left"></div>
+    <div class="overlay-burst overlay-burst-right"></div>
+    <div class="overlay-card">
+      <p class="label" id="overlay-label">Round over</p>
+      <h2 id="overlay-title">Bust</h2>
+      <p class="overlay-reward" id="overlay-reward">0 chips</p>
+      <p id="overlay-text">You went over 21.</p>
+      <button id="overlay-button">Play next round</button>
+    </div>
+  </section>
+
+  <section class="overlay auth-overlay" id="auth-overlay" aria-live="polite">
+    <div class="overlay-burst overlay-burst-left"></div>
+    <div class="overlay-burst overlay-burst-right"></div>
+    <div class="overlay-card auth-card">
+      <p class="label">Age Check</p>
+      <h2>Enter The Table</h2>
+      <p id="auth-message">Create an account or log in to keep your bankroll saved in this browser.</p>
+      <div class="auth-grid">
+        <label class="auth-field" for="auth-username">
+          <span>Username</span>
+          <input id="auth-username" type="text" autocomplete="username" maxlength="20" placeholder="Pick a username">
+        </label>
+        <label class="auth-field" for="auth-password">
+          <span>Password</span>
+          <input id="auth-password" type="password" autocomplete="current-password" maxlength="40" placeholder="Choose a password">
+        </label>
+      </div>
+      <label class="age-check" for="auth-age">
+        <input id="auth-age" type="checkbox">
+        <span>I confirm I am 18+.</span>
+      </label>
+      <div class="auth-actions">
+        <button id="signup-button" type="button">Create Account</button>
+        <button id="login-button" type="button">Log In</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay hidden" id="topup-overlay" aria-live="polite">
+    <div class="overlay-burst overlay-burst-left"></div>
+    <div class="overlay-burst overlay-burst-right"></div>
+    <div class="overlay-card auth-card">
+      <p class="label">Chip Store</p>
+      <h2>Add Chips</h2>
+      <p id="topup-message">Demo mode only. This simulates a purchase in the browser and does not charge real money.</p>
+      <div class="shop-grid">
+        <button class="shop-option" data-chips="100" data-price="99">100 chips · Rs 99</button>
+        <button class="shop-option" data-chips="250" data-price="199">250 chips · Rs 199</button>
+        <button class="shop-option" data-chips="700" data-price="499">700 chips · Rs 499</button>
+      </div>
+      <button id="topup-close-button" type="button">Close</button>
+    </div>
+  </section>
+
+  <section class="overlay hidden" id="info-overlay" aria-live="polite">
+    <div class="overlay-burst overlay-burst-left"></div>
+    <div class="overlay-burst overlay-burst-right"></div>
+    <div class="overlay-card auth-card">
+      <p class="label">Demo Notice</p>
+      <h2>Thanks for trying it</h2>
+      <p class="info-copy">
+        This version is just a demo. Thanks for trying it out.
+      </p>
+      <p class="info-copy">
+        If you find any bugs or want to send feedback, report it to
+        <strong>sentaxic@gmail.com</strong>.
+      </p>
+      <button id="info-close-button" type="button">Continue</button>
+    </div>
+  </section>
+
+  <script src="./script.js"></script>
+</body>
+</html>
